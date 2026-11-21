@@ -46,7 +46,7 @@ class PaymentPage:
         self.driver.find_element(*self.CVC_INPUT).send_keys(cvc)
         self.driver.find_element(*self.CONTINUE_BUTTON).click()
 
-    @allure.step("Появление зелёного уведомления об успехе и возвращение его текста")
+    @allure.step("Появление зеленого уведомления об успехе и возвращение его текста")
     def get_success_notification_text(self):
         return self.wait.until(EC.visibility_of_element_located(self.SUCCESS_NOTIFICATION)).text
 

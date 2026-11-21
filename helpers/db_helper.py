@@ -13,7 +13,7 @@ def get_connection():
 # Очищаем все рабочие таблицы перед запуском каждого нового теста
 def clear_tables():
     connection = get_connection()
-    # Создаём курсор для выполнения SQL-запросов
+    # Создаем курсор для выполнения SQL-запросов
     with connection.cursor() as cursor:
         cursor.execute("DELETE FROM payment_entity;")
         cursor.execute("DELETE FROM credit_request_entity;")
@@ -26,7 +26,7 @@ def clear_tables():
 def get_status(table_name):
     connection = get_connection()
     with connection.cursor() as cursor:
-        # Сортируем записи по времени создания от новых к старым и берём 1 последнюю
+        # Сортируем записи по времени создания от новых к старым и берем 1 последнюю
         cursor.execute(f"SELECT status FROM {table_name} ORDER BY created DESC LIMIT 1;")
         status = cursor.fetchone()
         connection.close()
