@@ -2,7 +2,7 @@ import pymysql
 import os
 import psycopg2
 
-# Устанавливаем соединение с базой данных MySQL в Docker (внешний порт 3307)
+# Устанавливаем соединение с выбранной БД в Docker (MySQL или PostgreSQL)
 def get_connection():
     db_type = os.getenv('DB_TYPE', 'mysql')
     host = 'localhost'
