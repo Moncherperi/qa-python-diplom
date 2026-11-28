@@ -44,3 +44,11 @@
    ```bash
    allure serve allure-results
    ```
+
+### Запуск автотестов на PostgreSQL (опционально)
+По умолчанию приложение и тесты используют **MySQL 8.0**. Для переключения на **PostgreSQL 15**:
+* **Windows (PowerShell):**
+  ```powershell
+  \$env:DB_URL="jdbc:postgresql://postgres:5432/app"; docker-compose up -d aqa-shop
+  \$env:DB_TYPE="postgres"; pytest --alluredir=allure-results --clean-alluredir
+  ```

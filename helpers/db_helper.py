@@ -1,14 +1,18 @@
 import pymysql
+import os
+import psycopg2
 
 # Устанавливаем соединение с базой данных MySQL в Docker (внешний порт 3307)
 def get_connection():
+    db_type = os.getenv('DB_TYPE', 'mysql')
     host = 'localhost'
-    port = 3307
     user = 'app'
     password = 'pass'
     database = 'app'
 
-    return pymysql.connect(host=host, port=port, user=user, password=password, database=database)
+    if db_type == 'postgres':
+        return psycopg2.connect(host=host, port=5432, user=user, password=password, dbname=database)
+    return pymysql.connect(host=host, port=3307, user=user, password=password, database=database)
 
 # Очищаем все рабочие таблицы перед запуском каждого нового теста
 def clear_tables():
